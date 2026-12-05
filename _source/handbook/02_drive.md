@@ -338,7 +338,7 @@ The exception to this rule is when the response is rendered with either a 4xx or
 
 The reason Turbo doesn't allow regular rendering on 200's from POST requests is that browsers have built-in behavior for dealing with reloads on POST visits where they present a "Are you sure you want to submit this form again?" dialogue that Turbo can't replicate. Instead, Turbo will stay on the current URL upon a form submission that tries to render, rather than change it to the form action, since a reload would then issue a GET against that action URL, which may not even exist.
 
-If the form submission is a GET request, you may render the directly rendered response by giving the form a `data-turbo-frame` target. If you'd like the URL to update as part of the rendering also pass a `data-turbo-action` attribute.
+A page-level GET form can render a successful HTML response directly, without a redirect or frame target. If the form targets a Turbo Frame, Turbo updates the matching frame and leaves the page URL unchanged by default. Adding `data-turbo-action="advance"` to the form also updates the URL.
 
 ## Streaming After a Form Submission
 
