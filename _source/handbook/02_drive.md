@@ -188,7 +188,7 @@ Turbo.session.drive = false
 
 In [browsers that support](https://caniuse.com/?search=View%20Transition%20API) the [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API) Turbo can trigger view transitions when navigating between pages.
 
-Turbo triggers a view transition when both the current and the next page have this meta tag:
+Both the current page and the destination page must opt in. Add the following meta tag to the shared layout to opt in across the application, or include it in the `<head>` of the pages that should participate.
 
 ```
 <meta name="turbo-view-transition" content="true" />
@@ -196,8 +196,8 @@ Turbo triggers a view transition when both the current and the next page have th
 
 Turbo also adds a `data-turbo-visit-direction` attribute to the `<html>` element to indicate the direction of the transition. The attribute can have one of the following values:
 
-- `forward` in advance visits.
-- `back` in restoration visits.
+- `forward` in advance visits and in restoration visits when moving forward through history.
+- `back` in restoration visits when moving backward through history.
 - `none` in replace visits.
 
 You can use this attribute to customize the animations that are performed during a transition:
@@ -207,6 +207,24 @@ html[data-turbo-visit-direction="forward"]::view-transition-old(sidebar):only-ch
   animation: slide-to-right 0.5s ease-out;
 }
 ```
+
+### Skipping the animation on replace visits
+
+A page refresh uses a replace visit. Keep the opt-in meta tag so subsequent navigations can animate.
+
+To skip replace animations on specific pages, add this style to the `<head>` of those destination pages. Turbo [removes the style](#removing-assets-when-they-change) when it navigates to a page that omits it.
+
+```html
+<style data-turbo-track="dynamic">
+  html[data-turbo-visit-direction="none"]::view-transition-group(*),
+  html[data-turbo-visit-direction="none"]::view-transition-old(*),
+  html[data-turbo-visit-direction="none"]::view-transition-new(*) {
+    animation: none;
+  }
+</style>
+```
+
+To apply the rule across the application, put it in a shared stylesheet. This CSS suppresses the animation when Turbo starts a view transition for a replace visit.
 
 ## Displaying Progress
 
