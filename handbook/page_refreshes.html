@@ -153,6 +153,7 @@
     <h1>Smooth page refreshes with morphing</h1>
 <p><a href="/handbook/drive.html">Turbo Drive</a> makes navigation faster by avoiding full-page reloads. But there is a scenario where Turbo can raise the fidelity bar further: loading the current page again (page refresh).</p>
 <p>A typical scenario for page refreshes is submitting a form and getting redirected back. In such scenarios, sensations significantly improve if only the changed contents get updated instead of replacing the <code>&lt;body&gt;</code> of the page. Turbo can do this on your behalf with morphing and scroll preservation.</p>
+<p>If the page opts into view transitions, you can <a href="/handbook/drive#skipping-the-animation-on-replace-visits">skip the animation on replace visits</a>.</p>
 <nav class="table-of-contents"><ul><li><a href="#morphing"> Morphing</a></li><li><a href="#scroll-preservation"> Scroll preservation</a></li><li><a href="#exclude-sections-from-morphing"> Exclude sections from morphing</a></li><li><a href="#turbo-frames"> Turbo frames</a></li><li><a href="#broadcasting-page-refreshes"> Broadcasting page refreshes</a></li></ul></nav><h2 id="morphing" tabindex="-1"><a class="anchor" href="#morphing">﹟</a> Morphing</h2>
 <p>You can configure how Turbo handles page refresh with a <code>&lt;meta name=&quot;turbo-refresh-method&quot;&gt;</code> in the page’s head.</p>
 <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
