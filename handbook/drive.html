@@ -250,7 +250,7 @@ Turbo<span class="token punctuation">.</span>session<span class="token punctuati
 <h2 id="view-transitions" tabindex="-1"><a class="anchor" href="#view-transitions">﹟</a> View transitions</h2>
 <p>In <a href="https://caniuse.com/?search=View%20Transition%20API">browsers that support</a> the <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API">View Transition API</a> Turbo can trigger view transitions when navigating between pages.</p>
 <p>Turbo triggers a view transition when both the current and the next page have this meta tag:</p>
-<pre><code>&lt;meta name=&quot;view-transition&quot; content=&quot;same-origin&quot; /&gt;
+<pre><code>&lt;meta name=&quot;turbo-view-transition&quot; content=&quot;true&quot; /&gt;
 </code></pre>
 <p>Turbo also adds a <code>data-turbo-visit-direction</code> attribute to the <code>&lt;html&gt;</code> element to indicate the direction of the transition. The attribute can have one of the following values:</p>
 <ul>
