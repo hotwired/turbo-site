@@ -9,6 +9,8 @@ description: "Turbo can perform smooth page refreshes with morphing and scroll p
 
 A typical scenario for page refreshes is submitting a form and getting redirected back. In such scenarios, sensations significantly improve if only the changed contents get updated instead of replacing the `<body>` of the page. Turbo can do this on your behalf with morphing and scroll preservation.
 
+If the page opts into view transitions, you can [skip the animation on replace visits](/handbook/drive#skipping-the-animation-on-replace-visits).
+
 ${toc}
 
 ## Morphing
